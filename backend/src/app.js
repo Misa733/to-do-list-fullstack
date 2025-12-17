@@ -1,14 +1,13 @@
 const express = require('express');
 const cors = require('cors');
 
-const taskRoutes = require('./routes/taskRoutes');
-
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 
-// rotas da aplicação
-app.use(taskRoutes);
+app.get('/', (req, res) => {
+  res.json({ message: 'API rodando 🚀' });
+});
 
 module.exports = app;
