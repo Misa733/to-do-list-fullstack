@@ -42,6 +42,7 @@ Funcionalidades principais:
 
 ## 📂 Estrutura de Pastas
 
+```bash
 to-do-list-fullstack/
 │
 ├── backend/
@@ -85,6 +86,7 @@ to-do-list-fullstack/
 ├── docker-compose.yml
 ├── README.md
 └── .gitignore
+
 ⚙️ Como Rodar o Projeto (Usando Docker)
 🔹 Pré-requisitos
 Docker
@@ -92,13 +94,13 @@ Docker
 Docker Compose
 
 🔹 Passo a passo
-1️⃣ Clone o repositório:
 
+1️⃣ Clone o repositório:
 
 git clone https://github.com/Misa733/to-do-list-fullstack.git
 cd to-do-list-fullstack
-2️⃣ Configure o arquivo .env do backend:
 
+2️⃣ Configure o arquivo .env do backend:
 
 DB_HOST=postgres
 DB_PORT=5432
