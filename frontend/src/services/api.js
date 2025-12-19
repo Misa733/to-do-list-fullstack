@@ -7,8 +7,7 @@
 // export default api;
 
 
-const API_URL = 'http://localhost:3000'; // Verifique se esta é a URL do seu backend Docker
-
+const API_URL = 'http://localhost:3000'; 
 export const getTasks = async () => {
   const response = await fetch(`${API_URL}/tasks`);
   return response.json();

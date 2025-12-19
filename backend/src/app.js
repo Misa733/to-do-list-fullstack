@@ -8,12 +8,12 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
-// rota de teste
+
 app.get('/', (req, res) => {
   res.json({ message: 'API rodando 🚀' });
 });
 
-//  REGISTRANDO AS ROTAS
+
 app.use(taskRoutes);
 
 module.exports = app;

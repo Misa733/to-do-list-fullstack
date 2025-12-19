@@ -5,27 +5,27 @@ import '../styles.css';
 const TaskList = () => {
   const [tasks, setTasks] = useState([]);
   const [newTask, setNewTask] = useState('');
-  const [editingId, setEditingId] = useState(null); // Estado para saber qual ID está em edição
-  const [editTitle, setEditTitle] = useState('');   // Estado para o novo título temporário
+  const [editingId, setEditingId] = useState(null); 
+  const [editTitle, setEditTitle] = useState('');   
 
   useEffect(() => {
     loadTasks();
   }, []);
 
   const loadTasks = async () => {
-    const data = await getTasks(); // Busca tarefas do backend
+    const data = await getTasks(); 
     setTasks(data);
   };
 
   const handleCreate = async () => {
     if (!newTask) return;
-    await createTask(newTask); // Cria nova tarefa
+    await createTask(newTask); 
     setNewTask('');
     loadTasks();
   };
 
   const handleDelete = async (id) => {
-    await deleteTask(id); // Elimina tarefa
+    await deleteTask(id); 
     loadTasks();
   };
 
