@@ -33,5 +33,10 @@ export const updateTask = async (id, updates) => {
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(updates),
   });
+
+  if (!response.ok) {
+    throw new Error('Erro ao atualizar tarefa');
+  }
+
   return response.json();
 };

@@ -64,32 +64,29 @@ const createTask = async (req, res) => {
 
 const updateTask = async (req, res) => {
   const { id } = req.params;
-  const { title } = req.body;
-
-  // validação
-  if (!title) {
-    return res.status(400).json({ error: 'Título é obrigatório' });
-  }
+  const { title, completed } = req.body;
 
   try {
     const result = await pool.query(
       `
       UPDATE tasks
-      SET title = $1
-      WHERE id = $2
+      SET
+        title = COALESCE($1, title),
+        completed = COALESCE($2, completed)
+      WHERE id = $3
       RETURNING *
       `,
-      [title, id]
+      [title, completed, id]
     );
 
     if (result.rows.length === 0) {
       return res.status(404).json({ error: 'Tarefa não encontrada' });
     }
 
-    return res.status(200).json(result.rows[0]);
+    res.json(result.rows[0]);
   } catch (error) {
     console.error('❌ Erro ao atualizar tarefa:', error.message);
-    return res.status(500).json({ error: 'Erro ao atualizar tarefa' });
+    res.status(500).json({ error: 'Erro ao atualizar tarefa' });
   }
 };
 

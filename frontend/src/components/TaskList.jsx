@@ -61,33 +61,65 @@ const handleUpdate = async (id) => {
       </div>
 
       <ul>
-        {tasks.map((task) => (
-          <li key={task.id} className="task-item">
-            {editingId === task.id ? (
-              // VISÃO DE EDIÇÃO
-              <>
-                <input
-                  type="text"
-                  value={editTitle}
-                  onChange={(e) => setEditTitle(e.target.value)}
-                  autoFocus
-                />
-                <button onClick={() => handleUpdate(task.id)} className="save-btn">Salvar</button>
-                <button onClick={() => setEditingId(null)} className="cancel-btn">Cancelar</button>
-              </>
-            ) : (
-              // VISÃO NORMAL
-              <>
-                <span>{task.title}</span>
-                <div className="actions">
-                  <button onClick={() => startEditing(task)} className="edit-btn">Editar</button>
-                  <button onClick={() => handleDelete(task.id)} className="delete-btn">Excluir</button>
-                </div>
-              </>
-            )}
-          </li>
-        ))}
-      </ul>
+  {tasks.map((task) => (
+    <li
+      key={task.id}
+      className={`task-item ${task.completed ? 'completed' : ''}`}
+    >
+      {editingId === task.id ? (
+        <>
+          <input
+            type="text"
+            value={editTitle}
+            onChange={(e) => setEditTitle(e.target.value)}
+            autoFocus
+          />
+          <button onClick={() => handleUpdate(task.id)} className="save-btn">
+            Salvar
+          </button>
+          <button
+            onClick={() => setEditingId(null)}
+            className="cancel-btn"
+          >
+            Cancelar
+          </button>
+        </>
+      ) : (
+        <>
+          <div className="task-left">
+            <input
+                type="checkbox"
+                checked={task.completed}
+                onChange={() =>
+                  updateTask(task.id, { completed: !task.completed })
+                    .then(loadTasks)
+                    .catch(() => alert('Erro ao atualizar status'))
+                }
+            />
+
+            <span>{task.title}</span>
+          </div>
+
+          <div className="actions">
+            <button
+              onClick={() => startEditing(task)}
+              className="edit-btn"
+            >
+              Editar
+            </button>
+            <button
+              onClick={() => handleDelete(task.id)}
+              className="delete-btn"
+            >
+              Excluir
+            </button>
+          </div>
+        </>
+      )}
+    </li>
+  ))}
+</ul>
+
     </div>
   );
 };
