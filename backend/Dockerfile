@@ -7,7 +7,6 @@ RUN npm install
 
 COPY . .
 
-# Gera o Prisma Client dentro do container
 RUN npx prisma generate
 
 EXPOSE 3000

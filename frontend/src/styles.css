@@ -1,7 +1,15 @@
 * {
   box-sizing: border-box;
 }
+.input-group {
+  display: flex;       /* Alinha os itens em linha */
+  gap: 12px;           /* Cria o espaçamento específico entre o input e o botão */
+  width: 100%;         /* Garante que o grupo use a largura disponível */
+}
 
+.input-group input {
+  flex: 1;             /* Faz o input crescer e ocupar o espaço restante */
+}
 body {
   margin: 0;
   background-color: #f5f6fa;

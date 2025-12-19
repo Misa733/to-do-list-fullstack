@@ -17,3 +17,13 @@ services:
       - DATABASE_URL=postgresql://postgres:Reijesus9@db:5432/to_do_list?sslmode=disable
     depends_on:
       - db
+
+  # --- NOVO SERVIÇO ADICIONADO ---
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    stdin_open: true # Necessário para o modo interativo do Vite
+    tty: true
+    depends_on:
+      - backend
