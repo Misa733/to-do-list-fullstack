@@ -1,0 +1,16 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model tasks {
+  id        Int      @id @default(autoincrement())
+  title       String   @db.VarChar(50)
+  description String?  @db.Text
+  completed Boolean  @default(false)
+  created_at DateTime @default(now())
+}
+

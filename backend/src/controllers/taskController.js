@@ -7,7 +7,9 @@ const getAllTasks = async (req, res) => {
     );
     res.json(result.rows);
   } catch (error) {
-    res.status(500).json({ error: 'Erro ao buscar tarefas' });
+     console.error('❌ Erro ao buscar tarefa:', error.message);
+    res.status(500).json({ error: error.message });
+    
   }
 };
 
@@ -29,7 +31,8 @@ const createTask = async (req, res) => {
 
     res.status(201).json(result.rows[0]);
   } catch (error) {
-    res.status(500).json({ error: 'Erro ao criar tarefa' });
+    console.error('❌ Erro ao criar tarefa:', error.message);
+    res.status(500).json({ error: error.message });
   }
 };
 
