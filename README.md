@@ -42,7 +42,6 @@ Funcionalidades principais:
 
 ## 📂 Estrutura de Pastas
 
-```bash
 to-do-list-fullstack/
 │
 ├── backend/
@@ -95,14 +94,12 @@ Docker Compose
 🔹 Passo a passo
 1️⃣ Clone o repositório:
 
-bash
-Copiar código
+
 git clone https://github.com/Misa733/to-do-list-fullstack.git
 cd to-do-list-fullstack
 2️⃣ Configure o arquivo .env do backend:
 
-env
-Copiar código
+
 DB_HOST=postgres
 DB_PORT=5432
 DB_USER=postgres
@@ -112,13 +109,11 @@ PORT=3000
 DATABASE_URL=postgresql://postgres:postgres@postgres:5432/to_do_list
 3️⃣ Suba os containers:
 
-bash
-Copiar código
+
 docker-compose up --build
 4️⃣ Execute as migrações do banco:
 
-bash
-Copiar código
+
 docker exec -it to-do-backend npx prisma migrate deploy
 5️⃣ Acesse a aplicação:
 
@@ -156,16 +151,3 @@ Projeto desenvolvido por Misael Fernandes Costa
 
 📄 Licença
 Este projeto é de uso livre para fins educacionais.
-
-yaml
-Copiar código
-
----
-
-Se quiser, no próximo passo eu posso:
-- Ajustar o README para **teste técnico**
-- Criar uma versão **mais profissional para portfólio**
-- Adaptar para **deploy em produção**
-- Criar badges (Docker, Node, React)
-
-Você mandou muito bem nesse projeto 👏🔥
